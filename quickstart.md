@@ -21,16 +21,20 @@ Then the screen tells you who your kit is and how to reach it:
 
 ```
 kit-0199
-b8:27:eb:77:54:cc
+b8:27:eb:b9:b9:d3
 
 ssh hack@
-10.233.228.59
+10.235.4.235
 ```
 
 The first line is your kit's name, derived from the board itself -- no two
-kits in the room share it. The second is its **wifi MAC address**, and step 2
-is about that. Write both down, because the screen is yours to use the moment
-you start building and that text will be the first thing you overwrite.
+kits in the room share it. The second is its wifi MAC address, which you will
+not need unless something goes wrong. **The last line is the one that
+matters**: that is where you reach it.
+
+Write the name and the address down, because the screen is yours to use the
+moment you start building and that text will be the first thing you
+overwrite.
 
 If you want it back later:
 
@@ -45,40 +49,22 @@ Do all your sensor plugging and unplugging **with the power off**. Connecting
 a sensor to a live bus can leave it stuck until the next reboot, and you will
 spend that reboot blaming the sensor.
 
-## 2. Register your kit, or nothing can reach it
+## 2. Get a terminal on the Pi
 
-**Do this before anything else.** Until it is done, your kit answers a ping
-and refuses every connection, which looks exactly like a broken board.
+**Put your laptop on eduroam**, not on the guest network. Your kit is on
+guest and that is fine -- it sorts its own network access out at boot -- but
+the connection works from eduroam, which every OHIO account can use. Guest to
+guest is not something to rely on.
 
-From a laptop or phone **on eduroam**, go to **wireless.ohio.edu**, sign in
-with your OHIO account, and register the MAC address from the middle line of
-your screen. There is no limit on how many devices you can register and it
-takes about a minute.
-
-Your kit stays on `OHIO University Guest`. What registration changes is the
-pool it sits in: guest clients cannot open connections to each other, and a
-registered device lands where they can.
-
-Two things people get wrong:
-
-- **Register the MAC on the screen**, which is the wifi one. The kit has a
-  second MAC for its ethernet socket, both start `b8:27:eb`, and the ethernet
-  one does nothing here.
-- **Your own laptop has to be on eduroam too**, not on guest, or you are back
-  on the wrong side of the same filter.
-
-The bottom line of the screen will change once registration takes effect,
-because your kit moves to a new address. The screen redraws itself. If it has
-not changed after a couple of minutes, power-cycle the kit.
-
-## 3. Get a terminal on the Pi
-
-Type what the screen says now, from a terminal on your own laptop --
+Then type what the screen says, from a terminal on your own laptop --
 PowerShell on Windows, Terminal on a Mac:
 
 ```bash
-ssh hack@10.233.228.59       # the address from your screen
+ssh hack@10.235.4.235        # the address from your screen
 ```
+
+Nothing to register, nothing to click. Give it a minute after power-on: the
+kit lets itself onto the network before the address appears.
 
 **Use the address, not the name.** `kit-0199.local` is easier to remember and
 it will not work here: campus guest wifi does not pass the multicast that
@@ -94,7 +80,7 @@ Python runs where it lands.
 
 `cheat-sheet.md` is the whole library on one page. Keep it open.
 
-## 4. Check the kit before writing any code
+## 3. Check the kit before writing any code
 
 ```bash
 cd ~/hackathon-kit
@@ -122,7 +108,7 @@ Read the marks as:
 reaches your program looks exactly like a bug in your program, and you will
 spend an hour in the wrong file.
 
-## 5. Try one part on its own
+## 4. Try one part on its own
 
 There is a one-file script for every part in the kit, in `examples/`. Each one
 does the smallest thing that works and prints what it sees:
@@ -136,7 +122,7 @@ python3 examples/display.py "hello world"     # any text you like
 worth five minutes before you design anything, and they are the fastest way to
 settle "is it my wiring or my code?" later — copy one and build on it.
 
-## 6. Pick something to build
+## 5. Pick something to build
 
 Three worked examples, each with its own guide in `docs/`:
 
@@ -152,7 +138,7 @@ button, and three kinds of body signal; it can answer with sound, light, a
 small display, and a message to your phone. If you have a better idea, build
 that. The examples exist so nobody starts from a blank page.
 
-## 7. Two rules that shape every idea
+## 6. Two rules that shape every idea
 
 **Nothing can connect *in* to your Pi.** Not your laptop, not your phone. Your
 Pi can send data out to the internet, and that works fine, but nothing can
