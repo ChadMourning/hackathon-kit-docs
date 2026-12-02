@@ -1,0 +1,21 @@
+# GitHub Pages config. Settings -> Pages -> Source: Deploy from a branch,
+# branch main, folder / (root). The theme is applied on GitHub's side; there
+# is nothing to build or install locally.
+#
+# GitHub Pages enables the jekyll-relative-links plugin by default, which is
+# what makes the [quickstart.md](quickstart.md) style links in these pages
+# resolve to their rendered counterparts. Without it every link here would
+# 404 on the site while working fine on github.com -- so do not add a
+# .nojekyll file, and do not rewrite the links to .html.
+
+title: Hackathon sensor kit
+description: >-
+  Raspberry Pi sensor kits for the IEEE 100th Anniversary,
+  2 December 2026, Ohio University.
+
+theme: jekyll-theme-primer
+
+# Nothing here needs publishing but the pages themselves.
+exclude:
+  - .gitattributes
+  - README.md.orig
